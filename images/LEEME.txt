@@ -1,0 +1,3 @@
+Poné acá las fotos del calendario (jpg, png, webp).
+Después referencialas en js/data.js, por ejemplo:  src: 'images/dia-04.jpg'
+Consejo: usá nombres simples, sin tildes ni espacios (dia-04.jpg) y fotos de hasta ~1600 px de ancho.

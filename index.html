@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#d4ecdc">
+  <title>Para mi Chachi</title>
+  <meta name="description" content="Un calendario de diciembre con un regalito por día.">
+
+  <!-- Tipografías (Google Fonts). Si querés sumar otra, agregala acá y definila en css/styles.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Parisienne&family=Playfair+Display:ital,wght@0,600;1,400;1,500&family=Quicksand:wght@500;600;700&family=Satisfy&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ====== Dibujos reutilizables (moño, formas de etiqueta, candado, etc.) ====== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="bow" viewBox="0 0 120 80">
+        <path class="bow-tail" d="M54 54 L33 78 Q44 81 51 72 L60 60Z"/>
+        <path class="bow-tail" d="M66 54 L87 78 Q76 81 69 72 L60 60Z"/>
+        <path class="bow-loop" d="M60 52 C32 4 2 14 8 42 C12 64 44 62 60 52Z"/>
+        <path class="bow-loop" d="M60 52 C88 4 118 14 112 42 C108 64 76 62 60 52Z"/>
+        <path class="bow-shine" d="M52 44 C38 22 22 22 19 37"/>
+        <path class="bow-shine" d="M68 44 C82 22 98 22 101 37"/>
+        <ellipse class="bow-knot" cx="60" cy="52" rx="11" ry="10"/>
+      </symbol>
+
+      <symbol id="shape-circle" viewBox="0 0 100 100">
+        <circle class="stk" cx="50" cy="50" r="47"/>
+        <circle class="stk-line" cx="50" cy="50" r="40"/>
+      </symbol>
+      <symbol id="shape-heart" viewBox="0 0 100 92">
+        <path class="stk" d="M50 88 C8 58 0 38 4 23 C8 5 32 0 50 24 C68 0 92 5 96 23 C100 38 92 58 50 88Z"/>
+        <path class="stk-line" d="M50 76 C18 52 11 37 14 26 C17 14 35 11 50 31 C65 11 83 14 86 26 C89 37 82 52 50 76Z"/>
+      </symbol>
+      <symbol id="shape-burst" viewBox="0 0 100 100">
+        <path class="stk" d="M50.0 2.0 L57.1 9.6 L66.4 4.9 L70.5 14.5 L80.9 13.2 L81.4 23.6 L91.6 26.0 L88.5 36.0 L97.3 41.7 L91.0 50.0 L97.3 58.3 L88.5 64.0 L91.6 74.0 L81.4 76.4 L80.9 86.8 L70.5 85.5 L66.4 95.1 L57.1 90.4 L50.0 98.0 L42.9 90.4 L33.6 95.1 L29.5 85.5 L19.1 86.8 L18.6 76.4 L8.4 74.0 L11.5 64.0 L2.7 58.3 L9.0 50.0 L2.7 41.7 L11.5 36.0 L8.4 26.0 L18.6 23.6 L19.1 13.2 L29.5 14.5 L33.6 4.9 L42.9 9.6Z"/>
+      </symbol>
+
+      <symbol id="lock" viewBox="0 0 24 24">
+        <rect x="4.5" y="10.5" width="15" height="10.5" rx="3" fill="currentColor"/>
+        <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 22">
+        <path d="M12 21 C2 13.5 0 9 1.2 5.5 C2.6 1.6 8.2 0.6 12 5.6 C15.8 0.6 21.4 1.6 22.8 5.5 C24 9 22 13.5 12 21Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="sparkle" viewBox="0 0 24 24">
+        <path d="M12 0 Q12.6 11.4 24 12 Q12.6 12.6 12 24 Q11.4 12.6 0 12 Q11.4 11.4 12 0Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Estrellitas que caen (fondo) -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <main class="page" id="page">
+
+    <header class="head">
+      <span class="head__lily head__lily--l" data-art="lily" aria-hidden="true"></span>
+      <div class="head__text">
+        <p id="head-kicker"></p>
+        <h1 class="head__title" id="head-title"></h1>
+        <p class="head__sub" id="head-sub"></p>
+        <p class="head__hint"><svg class="ico"><use href="#sparkle"/></svg><span id="head-hint"></span></p>
+      </div>
+      <span class="head__lily head__lily--r" data-art="lily" aria-hidden="true"></span>
+    </header>
+
+    <div class="grid-wrap">
+      <ol class="grid" id="grid" aria-label="Regalitos de diciembre"></ol>
+    </div>
+
+    <footer class="foot">
+      <span class="foot__dog" data-art="dachshund" aria-hidden="true"></span>
+      <p class="foot__text" id="foot-text"></p>
+    </footer>
+  </main>
+
+  <noscript><p class="noscript">Para ver el calendario necesitás activar JavaScript en el navegador.</p></noscript>
+
+  <!-- Pantalla de bienvenida (se arma con CONFIG.welcome) -->
+  <div class="welcome" id="welcome" hidden></div>
+
+  <!-- Regalito abierto -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <article class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title" data-theme="default">
+      <span class="card__skin" aria-hidden="true"></span>
+      <button class="card__close" id="card-close" type="button" aria-label="Cerrar regalito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="card__scroll" id="card-scroll">
+        <header class="card__head">
+          <span class="card__day" id="card-day"></span>
+          <p class="card__date" id="card-date"></p>
+          <h2 class="card__title" id="card-title"></h2>
+          <p class="card__sub" id="card-sub"></p>
+          <span class="card__rule" aria-hidden="true"><i></i><svg class="ico"><use href="#sparkle"/></svg><i></i></span>
+        </header>
+        <div class="card__body" id="card-body"></div>
+        <footer class="card__foot" id="card-foot"></footer>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confeti, corazones y fuegos artificiales (por encima de todo, no bloquea clics) -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
