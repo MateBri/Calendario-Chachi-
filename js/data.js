@@ -123,8 +123,8 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
     title: 'Un vale',
     subtitle: 'Para canjear cuando quieras',
     content: [
-      { type: 'voucher', title: 'Vale por una cena', note: 'Sin fecha de vencimiento',
-        text: 'Elegí vos el lugar y yo me ocupo de todo lo demás.' },
+      { type: 'voucher', title: 'Vale por una meriendita', note: 'Sin fecha de vencimiento',
+        text: 'Elegí el lugar y yo me ocupo de todo lo demás jeje.' },
     ],
   },
 
