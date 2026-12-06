@@ -130,16 +130,24 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   {
     day: 7, size: 'sm', color: 'peach', font: 'cursiva',
-    title: 'Para vos',
+    title: 'Para mi princesita',
     content: [
       { type: 'deco', kind: 'dachshund' },
-      { type: 'quote', text: 'Si el mundo fuera una plaza, yo te elegiría igual.', author: 'Yo, cualquier día' },
+      { type: 'quote', text: 'Si el mundo fuera una plazita, yo te elegiría igual.', author: 'Matu, todos los días' },
     ],
   },
 
   /* ── Días sin contenido todavía (solo tamaño y color) ───────────────── */
 
-  { day: 8,  size: 'wide', color: 'sage',     title: 'Día 8',  content: [] },
+  { day: 8,  size: 'wide', color: 'sage',     title: 'Día 8',  content: [
+    {
+      type: 'letter', signature: 'Siempre tuyo, Chachi', text: `Mi amorcito. Quería aprovechar este regalito y estos momentos que estamos compartiendo juntitos desde lejos para recordarte una vez más el amor que siento por vos.
+      
+      En todos estos, ya casi 15 mesesitos juntitos, no he hecho más que enamorarme cada días más de vos. Es como si cada parte de vos me hipnotizara y me volviera un tontito que solo tiene ojos para apreciarte mi amorcito.
+      Todas las cosas que me contas que te pasan en tus días, los datazos que me das a veces jeje, la forma en que me miras cuando nos vemos, tu manera de hablar y hasta incluso tus expresiones ya forman parte de mi vida y me hacen tan feliz, porque significan que vos seguís eligiendome.
+      En este punto de mi vida, no hay nada que quiera más en el mundo que estar con vos, pegaditos (aunque por el calor no te guste jeje) y darte besitos todos los días.`
+    }
+    ] },
   { day: 9,  size: 'sm',   color: 'pink',     title: 'Día 9',  content: [] },
   { day: 10, size: 'big',  color: 'mint',     title: 'Día 10', content: [] },
   { day: 11, size: 'sm',   color: 'sky',      title: 'Día 11', content: [] },
