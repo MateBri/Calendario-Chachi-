@@ -142,7 +142,6 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
   { day: 8,  size: 'wide', color: 'sage',     title: 'Día 8',  content: [
     {
       type: 'letter', signature: 'Siempre tuyo, Chachi', text: `Mi amorcito. Quería aprovechar este regalito y estos momentos que estamos compartiendo juntitos desde lejos para recordarte una vez más el amor que siento por vos.
-      
       En todos estos, ya casi 15 mesesitos juntitos, no he hecho más que enamorarme cada días más de vos. Es como si cada parte de vos me hipnotizara y me volviera un tontito que solo tiene ojos para apreciarte mi amorcito.
       Todas las cosas que me contas que te pasan en tus días, los datazos que me das a veces jeje, la forma en que me miras cuando nos vemos, tu manera de hablar y hasta incluso tus expresiones ya forman parte de mi vida y me hacen tan feliz, porque significan que vos seguís eligiendome.
       En este punto de mi vida, no hay nada que quiera más en el mundo que estar con vos, pegaditos (aunque por el calor no te guste jeje) y darte besitos todos los días.`
