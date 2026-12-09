@@ -147,7 +147,15 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
       En este punto de mi vida, no hay nada que quiera más en el mundo que estar con vos, pegaditos (aunque por el calor no te guste jeje) y darte besitos todos los días.`
     }
     ] },
-  { day: 9,  size: 'sm',   color: 'pink',     title: 'Día 9',  content: [] },
+  
+  { day: 9,  size: 'sm',   color: 'pink',     title: 'Día 9',
+    title:'Como olvidarme...', subtitle: 'La primera cancioncita que me hiciste escuchar jeje',content: [
+    {
+      type: 'text', text: 'Desde ese día que me hiciste escucharla, no solo me seguí volviendo adicto a compartir cositas con vos, sino que conocí tu banda favorita y eso me hizo muy feliz. Amo seguir compartiendo cositas juntitos <3'
+    },
+      {type: 'spotify', url: 'https://open.spotify.com/intl-es/track/2uKWInHih8UkVBwgH6zuUm?si=68f834fb70b648db'
+    }
+  ] },
   { day: 10, size: 'big',  color: 'mint',     title: 'Día 10', content: [] },
   { day: 11, size: 'sm',   color: 'sky',      title: 'Día 11', content: [] },
   { day: 12, size: 'sm',   color: 'sage',     title: 'Día 12', content: [] },
