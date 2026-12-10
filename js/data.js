@@ -157,7 +157,7 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
     }
   ] },
   { day: 10, size: 'big',  color: 'mint',     title: 'Día 10',title: 'YA LLEVAMOS A UN TERCIO DE MES MAMO!!', content: [
-    {type: 'quote', text:'Mamocito, ya llevo 10 días juntito a vos en este calendario y me hace muy feliz que te estén gustando los regalitos que te hago (eso espero jeje). Es como nosotros, me hace hiper mega feliz saber que me elegís todos los días para seguir a tu ladito y me casi me hace llorar cuando me decís cositas lindas. Sos mi debilidad mi princesita pechocha, espero que con cada muestrita de afecto que te hago acá te vayas dando cuentita de lo mucho que significás para mi.', author:'Te quero mutito Mi Chachi hermosa'},
+    {type: 'quote', text:'Mamocito, ya llevo 10 días juntito a vos en este calendario y me hace muy feliz que te estén gustando los regalitos que te hago (eso espero jeje). Es como nosotros, me hace hiper mega feliz saber que me elegís todos los días para seguir a tu ladito y casi me hace llorar cuando me decís cositas lindas. Sos mi debilidad mi princesita pechocha, espero que con cada muestrita de afecto que te hago acá te vayas dando cuentita de lo mucho que significás para mi.', author:'Te quero mutito Mi Chachi hermosa'},
     {type:'photo', src:'images/dia-10.jpg', caption:'Nosotros siendo felices juntitos jeje <3' },
   ] },
 
