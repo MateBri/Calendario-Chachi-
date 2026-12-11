@@ -161,7 +161,20 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
     {type:'photo', src:'images/dia-10.jpg', caption:'Nosotros siendo felices juntitos jeje <3' },
   ] },
 
-  { day: 11, size: 'sm',   color: 'sky',      title: 'Día 11', content: [] },
+  { day: 11, size: 'sm',   color: 'sky',      title: 'Una flor para mi Fiore', subtitle: 'Te extraño muchito mi amor', content: [
+
+  {
+    type: 'letter', text: `Gracias mi amorcito por todas las sonrisas que me regalás,
+    No te hacés una idea de lo mucho que me alegrás,
+    Cuando me expresás eso que parece tan fugaz,
+    Pero que me hace sentir que sos feliz, y que me deseás.
+    
+    Para serte sincero, cuando decís que me amás... <3`, signature: 'Matete 😘'
+  },
+  {type: 'deco', kind: 'lily'},
+
+  ] },
+  
   { day: 12, size: 'sm',   color: 'sage',     title: 'Día 12', content: [] },
   { day: 13, size: 'tall', color: 'lavender', title: 'Día 13', content: [] },
   { day: 14, size: 'sm',   color: 'butter',   title: 'Día 14', content: [] },
