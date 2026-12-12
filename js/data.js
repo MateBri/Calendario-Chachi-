@@ -175,7 +175,12 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   ] },
   
-  { day: 12, size: 'sm',   color: 'sage',     title: 'Día 12', content: [] },
+  { day: 12, size: 'sm',   color: 'sage', font: 'romantica', signature:'Tu papita 😚',   title: 'Te amo muchisímo mamo', content: [
+
+  {type:'voucher', title:'Vale por un súper besito gigante', text:'Para que lo uses cuando quieras y lo necesites, mi princesita. Te amodoro muchitito y quero abrazarte tamién jeje.', note:`Te quedan: ♾️ usos`},
+
+  ] },
+  
   { day: 13, size: 'tall', color: 'lavender', title: 'Día 13', content: [] },
   { day: 14, size: 'sm',   color: 'butter',   title: 'Día 14', content: [] },
   { day: 15, size: 'sm',   color: 'mint',     title: 'Día 15', content: [] },
