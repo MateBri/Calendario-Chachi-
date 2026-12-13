@@ -181,7 +181,13 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   ] },
   
-  { day: 13, size: 'tall', color: 'lavender', title: 'Día 13', content: [] },
+  { day: 13, size: 'tall', color: 'lavender', title: 'Día 13', subtitle: 'Siempre estás en todo, hasta en mis playlists', content: [
+
+  {type: 'text', text:'Yo sé que no es lo mejor para expresar mis sentimientos, pero quiero que sepas mi amorcito, que para mí, esta canción tiene tu nombre grabado en ella. Siempre que la escucho, siento estar escuchandome a mi relatar mis sentimientos cuando no estas cerquita ;c'} ,
+  {type: 'spotify', url:'https://open.spotify.com/intl-es/track/5yjukPh2zR0Xl34VVV570r?si=2aa602392bf64248'}
+
+  ] },
+  
   { day: 14, size: 'sm',   color: 'butter',   title: 'Día 14', content: [] },
   { day: 15, size: 'sm',   color: 'mint',     title: 'Día 15', content: [] },
   { day: 16, size: 'sm',   color: 'pink',     title: 'Día 16', content: [] },
