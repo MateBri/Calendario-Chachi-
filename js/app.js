@@ -71,29 +71,20 @@
      ========================================================================== */
 
   function isUnlocked(day) {
-    return true;
-      // ← BORRAR esta línea al activar el desbloqueo
-
-    /* ── DESCOMENTAR DESDE ACÁ ──────────────────────────────────────────   ── HASTA ACÁ ───────────────────────────────────────────────────── 
     const PREVIEW = new URLSearchParams(window.location.search).has('preview');
     if (PREVIEW) return true;
 
     const now = new Date();                                              // fecha y hora reales del dispositivo
     const unlockAt = new Date(CONFIG.year, CONFIG.month - 1, day, 0, 0); // las 00:00 de ese día
     return now >= unlockAt;
-    */
   }
 
   function isToday(day) {
-    return false;
-      // ← BORRAR esta línea al activar el resaltado del día de hoy
 
-    /* ── DESCOMENTAR DESDE ACÁ ──────────────────────────────────────────    ── HASTA ACÁ ───────────────────────────────────────────────────── 
     const now = new Date();
     return now.getFullYear() === CONFIG.year
         && now.getMonth() + 1 === CONFIG.month
         && now.getDate() === day;
-*/
   }
 
   function lockedMessage(day) {
