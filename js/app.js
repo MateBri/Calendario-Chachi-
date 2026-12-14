@@ -72,8 +72,6 @@
 
   function isUnlocked(day) {
     const PREVIEW = new URLSearchParams(window.location.search).has('preview');
-    if (PREVIEW) return true;
-
     const now = new Date();                                              // fecha y hora reales del dispositivo
     const unlockAt = new Date(CONFIG.year, CONFIG.month - 1, day, 0, 0); // las 00:00 de ese día
     return now >= unlockAt;
