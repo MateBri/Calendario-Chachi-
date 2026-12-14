@@ -1,22 +1,53 @@
+/* ==========================================================================
+   data.js  —  ACÁ EDITÁS TODO EL CONTENIDO DEL CALENDARIO
+   --------------------------------------------------------------------------
+   Este es el único archivo que necesitás tocar para cargar textos, canciones,
+   fotos y videos. El resto (app.js, styles.css, effects.js) es la maquinaria.
 
+   Índice:
+     1) CONFIG  → nombre, textos de bienvenida, opciones generales
+     2) SIZES   → los 4 tamaños de regalito (podés cambiar sus proporciones)
+     3) DAYS    → los 31 regalitos (tamaño, color, fuente y contenido de cada uno)
+
+   Colores de caja disponibles (campo "color"):
+     mint · sage · pink · lavender · peach · butter · sky · rose · champagne
+
+   Estilos de letra disponibles (campo "font"):
+     romantica  → Great Vibes + Cormorant (caligrafía elegante)
+     manuscrita → Caveat (letra a mano, informal)
+     cursiva    → Dancing Script (cursiva alegre)
+     antigua    → Playfair Display itálica (romántico de libro antiguo)
+     parisina   → Parisienne + Cormorant (postal francesa)
+     suave      → Satisfy + Quicksand (cursiva moderna y limpia)
+     Si no ponés "font", se va rotando solo para que no sea siempre la misma.
+
+   Temas especiales (campo "theme"):
+     'default' · 'love' (corazones, rosa) · 'newyear' (dorado, fuegos artificiales)
+   ========================================================================== */
+
+
+/* ──────────────────────────────────────────────────────────────────────────
+   1) CONFIG
+   ────────────────────────────────────────────────────────────────────────── */
 const CONFIG = {
   herName: 'Priscila',
   nickname: 'Chachi',
 
-
+  // Año y mes del calendario (se usan para los textos y para el desbloqueo por fecha)
   year: 2026,
   month: 12,
 
-
+  // true  → los regalitos que ya abrió quedan con la tapa corrida (se guarda en su navegador)
+  // false → siempre aparecen cerrados. Dejalo en false mientras editás y probás.
   rememberOpened: false,
 
-
+  // true → en la consola del navegador (F12) avisa si la grilla quedó con huecos
   debug: true,
 
-
+  // true → destellitos suaves que siguen al cursor (solo en computadora). Ponelo en false para apagarlos.
   cursorSparkles: true,
 
-
+  // Pantalla de bienvenida
   welcome: {
     enabled: true,
     title: 'Estamos otra vez en diciembre',
@@ -26,7 +57,7 @@ const CONFIG = {
     button: 'Abrir mi calendario',
   },
 
-
+  // Encabezado de la página
   header: {
     title: 'Para mi Chachi',
     subtitle: '31 regalitos, todos tuyos mi amor',
@@ -35,9 +66,10 @@ const CONFIG = {
 
   footer: 'Hecho con mucho amor para mi Princesita',
 
+  // Firma que aparece al pie de cada regalito (se puede cambiar en cada día con "signature")
   signature: 'Te amodoro mamo',
 
-
+  // Texto que se muestra si un día todavía no tiene contenido
   emptyDay: {
     title: 'Todavía se está preparando',
     text: 'Este regalito aún no está listo, pero va a valer la pena esperar.',
@@ -45,6 +77,27 @@ const CONFIG = {
 };
 
 
+/* ──────────────────────────────────────────────────────────────────────────
+   2) SIZES  —  TAMAÑOS DE LOS REGALITOS
+   --------------------------------------------------------------------------
+   Cada tamaño se mide en "casilleros" de la grilla:
+     cols = cuántas columnas ocupa,  rows = cuántas filas ocupa.
+
+   Para cambiar el tamaño de UN regalito: andá a su línea en DAYS y cambiá
+   size: 'sm' por 'wide', 'tall' o 'big'.
+
+   Para cambiar qué tan grande es cada tipo: modificá los números de acá abajo.
+   Ejemplo: big: { cols: 3, rows: 2 } hace los grandes más anchos.
+
+   ⚠ Regla de oro para que no queden huecos: la suma de casilleros de los 31
+   regalitos tiene que ser múltiplo de 12 (hoy suma 48). Cada tamaño aporta
+   cols × rows casilleros: sm = 1, wide = 2, tall = 2, big = 4.
+   Si cambiás un tamaño, compensalo con otro. Con "debug: true", la consola del
+   navegador te avisa cuántos huecos quedaron.
+
+   La cantidad de columnas de la grilla (6 en compu, 4 en tablet, 3 en celular)
+   se cambia en css/styles.css, buscá "--cols".
+   ────────────────────────────────────────────────────────────────────────── */
 const SIZES = {
   sm:   { cols: 1, rows: 1 },   // chiquito
   wide: { cols: 2, rows: 1 },   // ancho
@@ -53,9 +106,62 @@ const SIZES = {
 };
 
 
+/* ──────────────────────────────────────────────────────────────────────────
+   3) DAYS  —  LOS 31 REGALITOS
+   --------------------------------------------------------------------------
+   Campos de cada día:
+     day        número del día (1 a 31)
+     size       'sm' | 'wide' | 'tall' | 'big'
+     color      color de la caja (ver lista arriba)
+     font       estilo de letra (opcional)
+     theme      'default' | 'love' | 'newyear' (opcional)
+     badge      etiqueta chiquita sobre la caja, ej: '15 meses' (opcional)
+     title      título grande al abrirlo
+     subtitle   frase debajo del título (opcional)
+     signature  firma al final (opcional)
+     content    lista de bloques. Se muestran en el orden en que los escribas.
+
+   Bloques disponibles dentro de "content":
+
+     { type: 'letter',  text: `Texto…`, signature: 'Tuyo' }
+         Carta. Los saltos de línea se respetan; una línea en blanco separa párrafos.
+
+     { type: 'text',    text: `Texto suelto, sin formato de carta` }
+
+     { type: 'quote',   text: 'Una frase', author: 'Quien la dijo' }
+
+     { type: 'spotify', url: 'https://open.spotify.com/track/XXXX' }
+         Pegá el link de "Compartir → Copiar enlace" de Spotify. Sirve para
+         canciones, álbumes y playlists. Opcional: height: 152 (compacto) o 352.
+
+     { type: 'youtube', url: 'https://www.youtube.com/watch?v=XXXX', start: 30 }
+         Pegá el link normal del video. "start" (segundos) es opcional.
+
+     { type: 'photo',   src: 'images/dia-04.jpg', caption: 'Pie de foto' }
+         La foto va en la carpeta images/. Se muestra completa, sin recortes.
+
+     { type: 'gallery', images: [ { src: 'images/a.jpg', caption: '…' }, … ] }
+
+     { type: 'voucher', title: 'Vale por una cena', text: '…', note: 'Sin vencimiento' }
+
+     { type: 'stat',    value: '15', label: 'meses juntos' }
+
+     { type: 'deco',    kind: 'dachshund' }     // o 'lily' (el perrito salchicha y el lirio)
+
+     { type: 'html',    html: '<p>HTML propio si querés algo especial</p>' }
+
+     { type: 'quiz',    questions: [
+       { question: '¿Pregunta?', options: { A: 'Respuesta A', B: 'Respuesta B' }, correct: 'A' },
+       { question: '¿Otra pregunta?', options: { A: 'Respuesta A', B: 'Respuesta B' }, correct: 'B' },
+       { question: '¿Última pregunta?', options: { A: 'Respuesta A', B: 'Respuesta B' }, correct: 'A' },
+     ], success: '¡Felicitaciones! Respondiste todo bien.' }
+         Juego de tres preguntas A/B. Cambiá "correct" por "A" o "B".
+
+   Si dejás "content: []" se muestra el mensaje de CONFIG.emptyDay.
+   ────────────────────────────────────────────────────────────────────────── */
 const DAYS = [
 
- 
+  /* ── Días de ejemplo (reemplazalos por los tuyos) ───────────────────── */
 
   {
     day: 1, size: 'wide', color: 'mint', font: 'romantica',
@@ -110,10 +216,10 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
     subtitle: 'Mis favoritas',
     content: [
       { type: 'gallery', images: [
-        { src: 'images/dia-05-a.jpg', caption: 'Vas a' },
-        { src: 'images/dia-05-b.jpg', caption: 'Ser' },
-        { src: 'images/dia-05-c.jpg', caption: 'Mi super princesita' },
-        { src: 'images/dia-05-d.jpg', caption: 'Por siempre <3' },
+        { src: 'images/dia-05-a.jpg', caption: 'Uno' },
+        { src: 'images/dia-05-b.jpg', caption: 'Dos' },
+        { src: 'images/dia-05-c.jpg', caption: 'Tres' },
+        { src: 'images/dia-05-d.jpg', caption: 'Cuatro' },
       ] },
     ],
   },
@@ -147,7 +253,7 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
       En este punto de mi vida, no hay nada que quiera más en el mundo que estar con vos, pegaditos (aunque por el calor no te guste jeje) y darte besitos todos los días.`
     }
     ] },
-  
+
   { day: 9,  size: 'sm',   color: 'pink',     title: 'Día 9',
     title:'Como olvidarme...', subtitle: 'La primera cancioncita que me hiciste escuchar jeje',content: [
     {
@@ -156,8 +262,9 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
       {type: 'spotify', url: 'https://open.spotify.com/intl-es/track/2uKWInHih8UkVBwgH6zuUm?si=68f834fb70b648db'
     }
   ] },
+
   { day: 10, size: 'big',  color: 'mint',     title: 'Día 10',title: 'YA LLEVAMOS A UN TERCIO DE MES MAMO!!', content: [
-    {type: 'quote', text:'Mamocito, ya llevo 10 días juntito a vos en este calendario y me hace muy feliz que te estén gustando los regalitos que te hago (eso espero jeje). Es como nosotros, me hace hiper mega feliz saber que me elegís todos los días para seguir a tu ladito y casi me hace llorar cuando me decís cositas lindas. Sos mi debilidad mi princesita pechocha, espero que con cada muestrita de afecto que te hago acá te vayas dando cuentita de lo mucho que significás para mi.', author:'Te quero mutito Mi Chachi hermosa'},
+    {type: 'quote', text:'Mamocito, ya llevo 10 días juntito a vos en este calendario y me hace muy feliz que te estén gustando los regalitos que te hago (eso espero jeje). Es como nosotros, me hace hiper mega feliz saber que me elegís todos los días para seguir a tu ladito y me casi me hace llorar cuando me decís cositas lindas. Sos mi debilidad mi princesita pechocha, espero que con cada muestrita de afecto que te hago acá te vayas dando cuentita de lo mucho que significás para mi.', author:'Te quero mutito Mi Chachi hermosa'},
     {type:'photo', src:'images/dia-10.jpg', caption:'Nosotros siendo felices juntitos jeje <3' },
   ] },
 
@@ -174,26 +281,59 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
   {type: 'deco', kind: 'lily'},
 
   ] },
-  
+
   { day: 12, size: 'sm',   color: 'sage', font: 'romantica', signature:'Tu papita 😚',   title: 'Te amo muchisímo mamo', content: [
 
   {type:'voucher', title:'Vale por un súper besito gigante', text:'Para que lo uses cuando quieras y lo necesites, mi princesita. Te amodoro muchitito y quero abrazarte tamién jeje.', note:`Te quedan: ♾️ usos`},
 
   ] },
-  
+
   { day: 13, size: 'tall', color: 'lavender', title: 'Día 13', subtitle: 'Siempre estás en todo, hasta en mis playlists', content: [
 
   {type: 'text', text:'Yo sé que no es lo mejor para expresar mis sentimientos, pero quiero que sepas mi amorcito, que para mí, esta canción tiene tu nombre grabado en ella. Siempre que la escucho, siento estar escuchandome a mi relatar mis sentimientos cuando no estas cerquita ;c'} ,
   {type: 'spotify', url:'https://open.spotify.com/intl-es/track/5yjukPh2zR0Xl34VVV570r?si=2aa602392bf64248'}
 
   ] },
-  
-  { day: 14, size: 'sm',   color: 'butter',   title: 'Día 14', content: [] },
+
+  {
+    day: 14, size: 'sm', color: 'butter', font: 'manuscrita',
+    title: 'Un jueguito para vos',
+    subtitle: 'Contestá las tres preguntitas',
+    content: [
+      {
+        type: 'quiz',
+        questions: [
+          {
+            question: '¿Cuál es mi color favorito... 🤨?',
+            options: { A: 'El violeta', B: 'El de las medias que tenes puestas 😛' },
+            correct: 'A',
+          },
+          {
+            question: '¿Qué fué lo que te dí para proponerte ser noviecitos?',
+            options: { A: 'Una nalgada', B: 'Una cartita victoriana' },
+            correct: 'B',
+          },
+          {
+            question: '¿Desde cuando te amo?',
+            options: { A: 'Desde que te conocí mi amor', B: 'Es una pregunta capciosa, ya que mi amor es eterno por lo que no tiene principio ni fin y al mismo tiempo estás aceptando que te amo muchísimo más de lo que vos me amás a mí jeje' },
+            correct: 'B',
+          },
+        ],
+        success: '¡Felicitaciones, mi amorcitoo! Pudiste responder todas bien porque sos super pro y quiero que sepas que te amodoro muchísisimo jeje. Por cierto, muhcas gracias por admitir que yo siempre te amé/amaré más jejeje 😚',
+      },
+    ],
+  },
+
   { day: 15, size: 'sm',   color: 'mint',     title: 'Día 15', content: [] },
+
   { day: 16, size: 'sm',   color: 'pink',     title: 'Día 16', content: [] },
+
   { day: 17, size: 'sm',   color: 'sage',     title: 'Día 17', content: [] },
+
   { day: 18, size: 'big',  color: 'pink',     title: 'Día 18', content: [] },
+
   { day: 19, size: 'sm',   color: 'peach',    title: 'Día 19', content: [] },
+
   { day: 20, size: 'sm',   color: 'mint',     title: 'Día 20', content: [] },
 
 
