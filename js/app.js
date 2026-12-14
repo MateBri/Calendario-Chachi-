@@ -71,27 +71,29 @@
      ========================================================================== */
 
   function isUnlocked(day) {
+    return true;
       // ← BORRAR esta línea al activar el desbloqueo
 
-    /* ── DESCOMENTAR DESDE ACÁ ──────────────────────────────────────────   ── HASTA ACÁ ───────────────────────────────────────────────────── */
+    /* ── DESCOMENTAR DESDE ACÁ ──────────────────────────────────────────   ── HASTA ACÁ ───────────────────────────────────────────────────── 
     const PREVIEW = new URLSearchParams(window.location.search).has('preview');
     if (PREVIEW) return true;
 
     const now = new Date();                                              // fecha y hora reales del dispositivo
     const unlockAt = new Date(CONFIG.year, CONFIG.month - 1, day, 0, 0); // las 00:00 de ese día
     return now >= unlockAt;
-  
+    */
   }
 
   function isToday(day) {
+    return false;
       // ← BORRAR esta línea al activar el resaltado del día de hoy
 
-    /* ── DESCOMENTAR DESDE ACÁ ──────────────────────────────────────────    ── HASTA ACÁ ───────────────────────────────────────────────────── */
+    /* ── DESCOMENTAR DESDE ACÁ ──────────────────────────────────────────    ── HASTA ACÁ ───────────────────────────────────────────────────── 
     const now = new Date();
     return now.getFullYear() === CONFIG.year
         && now.getMonth() + 1 === CONFIG.month
         && now.getDate() === day;
-
+*/
   }
 
   function lockedMessage(day) {
@@ -220,10 +222,101 @@
     deco: (b) => `<div class="blk deco deco--${esc(b.kind || 'dachshund')}">${(ART[b.kind] || ART.dachshund)()}</div>`,
 
     html: (b) => `<div class="blk">${b.html || ''}</div>`,
+
+    quiz: (b) => {
+      const questions = Array.isArray(b.questions) ? b.questions : [];
+      if (!questions.length) return '<div class="blk quiz"><p class="quiz__empty">No hay preguntas todavía.</p></div>';
+
+      const panels = questions.map((q, i) => {
+        const options = q.options || {};
+        return `
+          <section class="quiz__question${i === 0 ? ' is-current' : ''}" data-quiz-question="${i}" ${i === 0 ? '' : 'hidden'}>
+            <p class="quiz__prompt">${esc(q.question)}</p>
+            <div class="quiz__answers">
+              <button type="button" class="quiz__answer" data-answer="A" data-correct="${esc(q.correct === 'A')}">
+                <span class="quiz__letter">A</span><span>${esc(options.A)}</span>
+              </button>
+              <button type="button" class="quiz__answer" data-answer="B" data-correct="${esc(q.correct === 'B')}">
+                <span class="quiz__letter">B</span><span>${esc(options.B)}</span>
+              </button>
+            </div>
+            <p class="quiz__feedback" role="status" aria-live="polite"></p>
+          </section>`;
+      }).join('');
+
+      return `
+        <div class="blk quiz" data-quiz data-step="0" data-total="${questions.length}">
+          <div class="quiz__progress"><span>Pregunta 1 de ${questions.length}</span><i></i></div>
+          ${panels}
+          <div class="quiz__success" hidden>
+            <span class="quiz__success-icon" aria-hidden="true">♥</span>
+            <p>${esc(b.success || '¡Felicitaciones! Respondiste todas bien.')}</p>
+          </div>
+        </div>`;
+    },
   };
 
   function renderBlocks(blocks) {
     return blocks.map((b) => (BLOCKS[b.type] ? BLOCKS[b.type](b) : '')).join('');
+  }
+
+  function showQuizStep(quiz, step) {
+    const total = Number(quiz.dataset.total);
+    quiz.querySelectorAll('[data-quiz-question]').forEach((panel, i) => {
+      panel.hidden = i !== step;
+      panel.classList.toggle('is-current', i === step);
+    });
+    const progress = $('.quiz__progress', quiz);
+    progress.querySelector('span').textContent = `Pregunta ${step + 1} de ${total}`;
+    progress.querySelector('i').style.setProperty('--progress', `${((step + 1) / total) * 100}%`);
+  }
+
+  function finishQuiz(quiz) {
+    quiz.querySelectorAll('[data-quiz-question]').forEach((panel) => { panel.hidden = true; });
+    quiz.querySelector('.quiz__progress').hidden = true;
+    const success = $('.quiz__success', quiz);
+    success.hidden = false;
+    quiz.dataset.completed = 'true';
+    if (window.FX) FX.celebrate('love', quiz.getBoundingClientRect());
+  }
+
+  function handleQuizAnswer(button) {
+    const quiz = button.closest('[data-quiz]');
+    if (!quiz || quiz.dataset.busy === 'true' || quiz.dataset.completed === 'true') return;
+
+    const panel = button.closest('[data-quiz-question]');
+    const feedback = $('.quiz__feedback', panel);
+    const correct = button.dataset.correct === 'true';
+
+    if (!correct) {
+      button.classList.add('is-wrong');
+      button.disabled = true;
+      feedback.textContent = 'Casi… probá con la otra opción.';
+      feedback.className = 'quiz__feedback is-wrong';
+      return;
+    }
+
+    quiz.dataset.busy = 'true';
+    panel.querySelectorAll('.quiz__answer').forEach((answer) => { answer.disabled = true; });
+    button.classList.add('is-correct');
+    feedback.textContent = '¡Muy bien!';
+    feedback.className = 'quiz__feedback is-correct';
+
+    const advance = () => {
+      if (!quiz.isConnected) return;
+      const step = Number(quiz.dataset.step);
+      const total = Number(quiz.dataset.total);
+      if (step + 1 >= total) {
+        finishQuiz(quiz);
+      } else {
+        quiz.dataset.step = String(step + 1);
+        showQuizStep(quiz, step + 1);
+      }
+      quiz.dataset.busy = 'false';
+    };
+
+    if (REDUCED) advance();
+    else setTimeout(advance, 520);
   }
 
 
@@ -238,6 +331,11 @@
   let current = null;   // { giftEl, slot, data }
   let busy = false;
   let lightbox = null;
+
+  cardBody.addEventListener('click', (e) => {
+    const answer = e.target.closest('.quiz__answer');
+    if (answer) handleQuizAnswer(answer);
+  });
 
   function renderCard(d, giftEl) {
     const hasContent = Array.isArray(d.content) && d.content.length > 0;
