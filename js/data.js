@@ -324,7 +324,11 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
     ],
   },
 
-  { day: 15, size: 'sm',   color: 'mint',     title: 'Día 15', content: [] },
+  { day: 15, size: 'sm',   color: 'mint',     title: 'Te extrañamos mamo :c', content: [
+
+  {type:'photo', src:'images/dia-15.jpg', caption:'Yo con nuestro bebecin, te etaniamos muto'},
+
+  ] },
 
   { day: 16, size: 'sm',   color: 'pink',     title: 'Día 16', content: [] },
 
