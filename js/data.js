@@ -330,7 +330,15 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   ] },
 
-  { day: 16, size: 'sm',   color: 'pink',     title: 'Día 16', content: [] },
+  { day: 16, size: 'sm',   color: 'pink',     title: 'Día 16', content: [
+
+  { type: 'letter', signature: 'Tu tonoto anteojudo 😚', text:`Hola mi princesita hermosa! Hoy es un día muy especial para mí no solo porque me egreso del cole sino porque me doy cuenta de que fue eso que me ayudo para dar el ultimo pasito y terminar esta carrera.
+    Exacto, vos mi amorcito, fuiste la motivación que me hacia falta para seguir adelante y tratar de cumplir mis metas. Ahora se viene una etapa nueva y muy dura JAJAJAJ pero sé que voy a estar bien, porque vos vas a estar ahí para no soltar mi manito.
+    Quería recordarte una vez más cuanto te amo, todavía no puedo creer que hayan pasado ya más de 1 año y 3 meses desde ese "Q onda" que me cambio la vida y me dió todo lo que me hacía falta para apreciar lo que me queda de existencia, una bella muchachita que me hace sentir el hombre más feliz del universo entero, que me ama, que me aguanta, que me entiende y que me trata super bien a pesar de estar molesta o enojada conmigo jeje.
+    Enserio mi vidita preciosa, sos lo mejor que alguna vez pude haber implorado a los dioses de los cuales no sé su existencia, quiero que sepas que cada "te amo", si bien puede sonar repetitivo, sale desde lo más profundo de mi alma. 
+    Ahí en donde estás vos, mi amor puro y eterno, sos mi todo y no sé que haría sin vos mi pincesita. Te amodoro muchísimo mi tiquitita linda 💖`}
+
+  ] },
 
   { day: 17, size: 'sm',   color: 'sage',     title: 'Día 17', content: [] },
 
