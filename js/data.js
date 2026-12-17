@@ -340,7 +340,16 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   ] },
 
-  { day: 17, size: 'sm',   color: 'sage',     title: 'Día 17', content: [] },
+  { day: 17, size: 'sm',   color: 'sage',     title: 'Te amo tanto mi amorcito...', content: [
+
+  {type:'letter', signature:'Tu bebé 😛', text:`Gracias mi tiquitita pechocha por el día tan hermoso que me regalaste ayer. Me hiciste muy feliz desde el primer segundito en que te ví, hasta el último besito que nos dimos. Muchisimas gracias por todo mi princesita hermosa, por los regalitos, la verdad no me los esperaba jeje pero me encantaron. 
+    El regalo que más valoro es el que me hiciste yendo y estando ahí conmigo, demostrarme tu amor de la manera más pequeña como puede ser apoyandome en mi graduación ya me hace sentir que no me equivoqué en elegir a mi futura esposa 😁. No tengo palabras para describir la manera en la que te extrañe cuando te fuiste pero muy prontito nos veremos y te podré dar todos los besitos que me faltaron darte.
+    
+    Te amodoro con toda mi alma linda y gracias una vez más por amarme y dejarme amarte mi princesita! Sos la mejor noviecita que jamás pude haber deseado.
+    
+    PD: Estabas increiblemente preciosa jejeje, te quedan hermosas las botitas con ese oufis. Te voy a llenar de besitos cuando te vea hermosa!!!`}
+
+  ] },
 
   { day: 18, size: 'big',  color: 'pink',     title: 'Día 18', content: [] },
 
