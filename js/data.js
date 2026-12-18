@@ -353,7 +353,7 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   { day: 18, size: 'big',  color: 'pink',     title: 'Que tontitos que somos', subtitle:'Pero al menos nos divertimos jeje', content: [
 
-  {type:'text', text:`Yo sé que es un video viejito pero que lindo que la pasamos ese día. Ultimamente estoy mirando muchos las cositas nuestras en mi galería porque te extraño muchito mamocito y encontré esta joyita. Encima nos ponemos a boludear JAJAJAJ me pone muy feliz cuando nos ponemos ati super autistas JAJAJAJ.
+  {type:'text', text:`Yo sé que es un video viejito pero que lindo que la pasamos ese día. Ultimamente estoy mirando muchos las cositas nuestras en mi galería porque te extraño mutito mamo y encontré esta joyita. Encima nos ponemos a boludear JAJAJAJ me pone muy feliz cuando nos ponemos ati super autistas JAJAJAJ.
     Somos los más graciosos y divertidos del universo mi princesita hermosa, te amo muchito mi lelita 💖`},  
   {type:'youtube', url:'https://youtu.be/yMxQIbiT9-k'}
 
