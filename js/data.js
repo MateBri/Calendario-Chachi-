@@ -359,7 +359,31 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   ] },
 
-  { day: 19, size: 'sm',   color: 'peach',    title: 'Día 19', content: [] },
+  { day: 19, size: 'sm',   color: 'peach',    title: 'Más difícil esta vez...', subtitle:'A ver si podés ahora muejeje', content: [
+
+  {
+        type: 'quiz',
+        questions: [
+          {
+            question: '¿Cuando empezamos a hablar mamocito?',
+            options: { A: 'El 23 de agosto del 2025', B: 'El 21 de septiembre del 2025' },
+            correct: 'A',
+          },
+          {
+            question: '¿Cuál fue la primera comidita que comimos juntitos?',
+            options: { A: 'Unos ricos ñoquis caseros', B: 'Los super panchos de Mirana con cebollita' },
+            correct: 'A',
+          },
+          {
+            question: '¿Cuando nos sacamos nuestras primeras fotitos juntos?',
+            options: { A: 'En la placita Larrazabal', B: 'En la maquinita para sacar fotitos del Abasto' },
+            correct: 'A',
+          },
+        ],
+        success: 'Uhhh mamorcitoo! Casi casi lo haces perfecto, yo sé que te equivocaste en la ultima mi princesita jejeje o capaz sos muy pro y no te equivocaste en ninguna, mandame un mensajito despues para contarme que me da curiosidad. Te amodoro muchito mi princesita bella y tiquitita <3',
+      },
+
+  ] },
 
   { day: 20, size: 'sm',   color: 'mint',     title: 'Día 20', content: [] },
 
