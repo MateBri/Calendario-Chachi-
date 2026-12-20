@@ -385,7 +385,31 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
 
   ] },
 
-  { day: 20, size: 'sm',   color: 'mint',     title: 'Día 20', content: [] },
+    {
+    day: 20, size: 'sm', color: 'mint', font: 'suave',
+    title: 'La cajita de razones de hoy',
+    content: [
+      {
+        type: 'html',
+        html: `
+          <div id="chachi-roulette" style="text-align:center;padding:1.2rem;background:#fffdf8;border-radius:18px;border:1.5px dashed var(--accent-soft);box-shadow:0 12px 26px -18px rgba(70,105,82,.45);">
+            <p id="chachi-reason" style="margin:0 0 1rem;font-family:var(--f-text);font-size:calc(var(--t-text)*1.08);color:var(--ink);min-height:3.2em;display:grid;place-items:center;transition:opacity .14s ease;">
+              Un par de razones por las que quiero muchísisisimo a mi princesitaa.
+            </p>
+            <button type="button" id="chachi-spin" data-chachi-spin style="padding:.7rem 1.4rem;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 .95rem var(--f-ui);cursor:pointer;box-shadow:0 10px 20px -12px rgba(60,100,80,.6);">
+              Tocá acá ✨
+            </button>
+            <p id="chachi-counter" style="margin:.85rem 0 0;font:600 .82rem var(--f-ui);color:var(--ink-soft);">0 / 6 descubiertas</p>
+            <div id="chachi-teaser" hidden style="margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--accent-soft);font:600 .92rem var(--f-ui);color:var(--accent-d);">
+              Spoiler: se viene algo importante y este Chachi ya tiene correa jeje 🐾💖
+            </div>
+          </div>
+        `,
+      },
+      { type: 'deco', kind: 'dachshund' },
+    ],
+  },
+
 
 
   /* ── DÍA 21 · 15 meses juntos (tema de corazones) ───────────────────── */
