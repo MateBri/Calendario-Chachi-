@@ -321,10 +321,74 @@
   let busy = false;
   let lightbox = null;
 
+  
   cardBody.addEventListener('click', (e) => {
     const answer = e.target.closest('.quiz__answer');
-    if (answer) handleQuizAnswer(answer);
+    if (answer) {
+      handleQuizAnswer(answer);
+      return;
+    }
+    const spinBtn = e.target.closest('[data-chachi-spin]');
+    if (spinBtn) handleChachiSpin();
   });
+
+  const CHACHI_D20_REASONS = [
+    'Por siempre estar para escuchar las tonteras de mis problemas',
+    'Porque hasta cuando te enojás ponés una carita super tierna que me hace imposible molestarme con vos.',
+    'Por ayudarme siempre, apesar de ser un poco terco a veces, y tenerme paciencia cuando me explicas cosas.',
+    'Por siempre hacer que cada momentito de la vida que pasamos juntitos sea más y más especial que el anterior.',
+    'Por los momentos gagas y las risitas que nos sacamos para despues darnos besitos tiquititos.',
+    'Porque estamos a nada de cumplir 15 mesesitos y me tenés MUCHISIMO MÁS enamorado que el primer día mi amorcito.',
+  ];
+  let chachiSeen = [];
+  let chachiLastIdx = null;
+
+  function syncChachiRoulette(lastIdx) {
+    const box = $('#chachi-roulette', cardBody);
+    if (!box) return;
+    const reasonEl = $('#chachi-reason', box);
+    const counterEl = $('#chachi-counter', box);
+    const teaserEl = $('#chachi-teaser', box);
+    const idx = typeof lastIdx === 'number' ? lastIdx : chachiLastIdx;
+
+    if (typeof idx === 'number' && CHACHI_D20_REASONS[idx]) {
+      reasonEl.textContent = `“${CHACHI_D20_REASONS[idx]}”`;
+    }
+    counterEl.textContent = `${chachiSeen.length} / ${CHACHI_D20_REASONS.length} descubiertas`;
+    if (teaserEl) teaserEl.hidden = chachiSeen.length < 3;
+  }
+
+  function handleChachiSpin() {
+    const box = $('#chachi-roulette', cardBody);
+    if (!box || box.dataset.busy === 'true') return;
+
+    const remaining = CHACHI_D20_REASONS.map((_, i) => i).filter((i) => !chachiSeen.includes(i));
+    const idx = remaining.length
+      ? remaining[Math.floor(Math.random() * remaining.length)]
+      : Math.floor(Math.random() * CHACHI_D20_REASONS.length);
+
+    if (!chachiSeen.includes(idx)) {
+      chachiSeen.push(idx);
+    }
+    chachiLastIdx = idx;
+
+    const reasonEl = $('#chachi-reason', box);
+    const apply = () => {
+      syncChachiRoulette(idx);
+      if (reasonEl) reasonEl.style.opacity = '1';
+      box.dataset.busy = 'false';
+      if (window.FX) FX.celebrate('love', box.getBoundingClientRect());
+    };
+
+    if (REDUCED || !reasonEl) {
+      apply();
+      return;
+    }
+
+    box.dataset.busy = 'true';
+    reasonEl.style.opacity = '.2';
+    setTimeout(apply, 140);
+  }
 
   function renderCard(d, giftEl) {
     const hasContent = Array.isArray(d.content) && d.content.length > 0;
@@ -364,6 +428,9 @@
       }, { once: true });
     });
 
+  syncChachiRoulette();
+    scroller.scrollTop = 0;
+     
     scroller.scrollTop = 0;
   }
 
