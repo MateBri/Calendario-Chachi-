@@ -417,7 +417,7 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
   {
     day: 21, size: 'big', color: 'rose', theme: 'love', font: 'romantica',
     badge: '15 meses',
-    title: 'Quince mesazos',
+    title: 'Feliz 21 mamocito',
     subtitle: 'Hoy cumplimos otro mes más juntitos, ouyea',
     content: [
       { type: 'stat', value: '15', label: 'mesesotes juntitos' },
