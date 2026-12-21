@@ -417,17 +417,21 @@ Gracias por ser mi lugar favorito y lo que más amo en el universo Mamor!` },
   {
     day: 21, size: 'big', color: 'rose', theme: 'love', font: 'romantica',
     badge: '15 meses',
-    title: 'Quince meses',
-    subtitle: 'Hoy cumplimos otro mes juntos',
+    title: 'Quince mesazos',
+    subtitle: 'Hoy cumplimos otro mes más juntitos, ouyea',
     content: [
-      { type: 'stat', value: '15', label: 'meses juntos' },
-      { type: 'letter', signature: 'Tuyo', text:
-`Chachi:
+      { type: 'stat', value: '15', label: 'mesesotes juntitos' },
+      { type: 'letter', signature: 'Con muchos besitos, tu nerdsito', text:
+`Mi queridísima princesita hermosa:
 
-Quince meses y todavía me sorprende lo fácil que es quererte. Me gusta cómo te reís, cómo te enojás cuando no tenés razón y cómo me abrazás cuando la tengo.
+Primero que nada, te amo, para ser sincero no tengo mejor manera de empezar a escribir esto sin decirlo, porque es cierto, te amo, y te amo muchísimo, amo cada partecita de tu personalidad, tu manera de mirar, como me acaricias cuando nos acostamos, tu manera de pensar las cosas de la vida (la cual me parece fascinante muchas veces), la manera en la que siempre estás atenta a mí y a lo que me pasa, más cuando ni yo sé que me esta pasando.
+Que decirte mi amor, el haber podido disfrutar de tu compañía durante todos estos meses solo me dan ganas de seguir y seguir pasando el resto de mi vida con vos, las cosas que hacemos (que si bien, no siempre son las más divertidas), siempre las terminas volviendo únicas solo por estar ahí conmigo. Me encantas todos los días y quiero aprovechar para decirte que cuando me mandas una fotito tuia así de la nada, DIOSA, me matas de amor, haces que se me pare mucho más que el corazón por un segundo.
+Y aparte de disfrutar mucho tu compañía estos meses, también disfruto muchito el pensamiento de que cada día estamos más cerquita de empezar nuestras viditas juntitos, para poder estar juntitos más tiempito, para salir a lugares super lindos y divertidos, para hacer cosas super cools con nuestra platita, y para ir formando ese futuro tan hermoso con el que sueño desde el primer día que te ví mi amor.
+Y yo sé que tu hermosura no puede ser descripta (por más de que vos a veces digas lo contrario 🙄) pero si tuviera que explicarle a alguien lo preciosa que sos ante mis ojos le pondría este solo jeje, y si tuviera que describirle lo que sos para mí, serías el resto del tema mamo.
+No sabes lo dificil que esta siendo escribir esto, me emociono tanto que no puedo ver casi JAJAJAJA. Pero nada mi princesita, esto es, como te vengo diciendo todos los días, una formita más que estoy tratando de llevar para hacerte aunque sea un poquitito más feliz cada día, yo con eso estoy más que satisfecho. Porque saber que estás feliz es una de las cositas que más feliz me ponen a mí 🦦
 
-Gracias por cada día de estos quince meses. Quiero muchos más.` },
-      { type: 'spotify', url: 'PEGÁ ACÁ EL LINK DE SPOTIFY' },
+Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito mi Pitilita, por siempre y para siempre Chachis juntitos 💞` },
+      { type: 'spotify', url: 'https://open.spotify.com/intl-es/track/4eCrF1FgVL4se3AkHOnLDL?si=7f7468881e5b45bc' },
       { type: 'deco', kind: 'dachshund' },
     ],
   },
