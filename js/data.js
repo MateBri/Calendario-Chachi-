@@ -436,7 +436,14 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
     ],
   },
 
-  { day: 22, size: 'tall', color: 'sage',     title: 'Día 22', content: [] },
+  { day: 22, size: 'tall', color: 'sage',     title: 'Un recuerdito...', content: [
+
+  {type:'letter', text:`Para la nenita más preciosa de todo el universo:
+    
+    Me gustaría recordarte que te amodoro muchito más porque yo gané antes de ayer jejejeje 😜`},
+  {type:'photo', src:'images/dia-22.jpg', caption:'pipipi'}
+  ] },
+   
   { day: 23, size: 'sm',   color: 'lavender', title: 'Día 23', content: [] },
   { day: 24, size: 'wide', color: 'mint',     title: 'Día 24', content: [] },
   { day: 25, size: 'tall', color: 'butter',   title: 'Día 25', content: [] },
