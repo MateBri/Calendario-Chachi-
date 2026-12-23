@@ -444,7 +444,20 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
   {type:'photo', src:'images/dia-22.jpg', caption:'pipipi'}
   ] },
    
-  { day: 23, size: 'sm',   color: 'lavender', title: 'Día 23', content: [] },
+  { day: 23, size: 'sm',   color: 'lavender', title: 'Día 23', content: [
+
+  {type:'letter', text:
+    `Mi amor, esto mucho más que un halago
+    Pero sin haberlo esperado
+    El mejor regalo, ya me lo han dado
+    Y fue que nuestros caminos se hayan cruzado...
+    
+    Ya estamos cada vez más cerca de pasar nuestra 2da navidad juntitos mi princesita hermosa, no tengo más para decirte que mi mejor regalo fuiste, sos y vas a seguir siendo vos.
+    Por toda la felicidad que me das y los lindos momentos que pasamos, pero por sobre todas las cosas, por el amor que me hiciste conocer y al cual nunca más voy a dejar ir. 
+    Te amo mi Chachi 🥰`},
+
+  ] },
+   
   { day: 24, size: 'wide', color: 'mint',     title: 'Día 24', content: [] },
   { day: 25, size: 'tall', color: 'butter',   title: 'Día 25', content: [] },
   { day: 26, size: 'sm',   color: 'pink',     title: 'Día 26', content: [] },
