@@ -458,8 +458,32 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
 
   ] },
    
-  { day: 24, size: 'wide', color: 'mint',     title: 'Día 24', content: [] },
-  { day: 25, size: 'tall', color: 'butter',   title: 'Día 25', content: [] },
+  {
+    day: 24, size: 'wide', color: 'mint', font: 'parisina', theme: 'love',
+    badge: 'Nochebuena',
+    title: 'Otra vez Nochebuena',
+    subtitle: 'Un regalito para mi tiquitita',
+    content: [
+      { type: 'letter',
+        signature: 'Matu',
+        text: `Mi Chachi pechocha:
+        
+        Espero esta nochecita la pases lindo en tu casita o por lo menos que la pases tranquilita, sin estres ni nada, yo por mi parte, aunq diga que esté con mi mamá o haciendo lo que sea, la verdad es que voy a pasar mi nochebuena de la mejor manera que paso cada segundo de mi vidita. 
+        Pensando en mi hermosisima noviecita y en todo lo feliz que me hace, porque ella es el regalo que siempre deseé, sos todo lo que siempre necesite mamocito y voy ser el hombre más feliz de todo el universo siempre y cuando vos sigas a mi ladito mamo.
+        
+        Te amo muchisisisimo mi princesita emosa!! jejeje ya quiero verte de nuevo 🤠`
+      },
+      {
+        type: 'voucher',
+        title: 'Vale por una meriendita jeje',
+        text: 'Canjeable por una meriendita en algún lugarcito lindo cuando tenga platita mamo 😛.',
+        note: 'Un solo uso eh'
+      },
+      { type: 'deco', kind: 'lily' },
+    ],
+  },
+
+  { day: 25, size: 'tall', color: 'butter', badge:'Navidad',  title: 'Día 25', content: [] },
   { day: 26, size: 'sm',   color: 'pink',     title: 'Día 26', content: [] },
   { day: 27, size: 'sm',   color: 'sky',      title: 'Día 27', content: [] },
   { day: 28, size: 'sm',   color: 'sage',     title: 'Día 28', content: [] },
