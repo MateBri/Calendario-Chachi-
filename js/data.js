@@ -483,7 +483,18 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
     ],
   },
 
-  { day: 25, size: 'tall', color: 'butter', badge:'Navidad',  title: 'Día 25', content: [] },
+  { day: 25, size: 'tall', color: 'butter', badge:'Navidad',  title: 'Feliz navidad mi amorcito', content: [
+
+  {type:'letter', text:`Espero estés o hayas pasado muy linda noche con tu mami y Stefy pero anda pensando que son las ultimas que vamos a pasar separaditos jeje, cuando tengamos nuestro departamento vamos a estar juntitos para siempre.
+    Y vamos a ver muchas pelis y a tomar muchitas cosas que nos gusten para brindar, y sobretodo vamos a emborracharnos de besitos jejejeje despues de habernos dado nuestros regalitos super pensados.
+    Perdón por no poderte dar tu regalito hoy mamocito, pero estoy muy seguro de que te va a gustar muchito cuando lo tengas 😛 y espero papa noel nos traiga algo que me hace muchita ilusión, toda la eternidad juntitos y felices tomaditos de las manos, el mejor de los regalos sin duda alguna...
+    
+    Te amodorito muchito mi princesita y te deseo una super preciosa navidad, dentro de poquito nos vemos hermosa! 🥳`, signature:'Tu Mateton'},
+  {type:'spotify', url:'https://open.spotify.com/intl-es/track/0oPdaY4dXtc3ZsaG17V972?si=4ebaca7f00be471a'},
+  {type:'deco', kind:'dachshund'}
+
+  ] },
+   
   { day: 26, size: 'sm',   color: 'pink',     title: 'Día 26', content: [] },
   { day: 27, size: 'sm',   color: 'sky',      title: 'Día 27', content: [] },
   { day: 28, size: 'sm',   color: 'sage',     title: 'Día 28', content: [] },
