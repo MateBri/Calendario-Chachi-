@@ -495,7 +495,27 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
 
   ] },
    
-  { day: 26, size: 'sm',   color: 'pink',     title: 'Día 26', content: [] },
+  { day: 26, size: 'sm',   color: 'pink',     title: 'Más cerquita del futuro...', content: [
+
+  {
+        type: 'html',
+        html: `
+          <div style="position:relative;text-align:center;padding:1.45rem 1.4rem 1.25rem;background:rgba(255,253,248,.94);border-radius:20px;border:1.5px dashed var(--accent-soft);box-shadow:0 14px 30px -18px rgba(70,105,82,.45);">
+            <p style="margin:0 0 .5rem;font-family:var(--f-title);font-size:calc(var(--t-title)*.58);line-height:1.12;color:var(--accent-d);">
+              YA CASI EMPEZAMOS OTRO AÑO JUNTITOS
+            </p>
+            <p style="margin:0;font-family:var(--f-text);font-size:var(--t-text);line-height:var(--lh-text);color:var(--ink);">
+              Faltan nada más unos días para cambiar de añito y me encanta que este 2026 haya tenido tu nombre en absolutamente todo. Gracias por cada charla, cada risita tonta y por hacer que entrar al 2027 con vos me dé tanta ilusión y me haga tan feliz, mi Chachichita.
+            </p>
+            <p style="margin:.75rem 0 0;font:700 .88rem var(--f-ui);color:var(--ink-soft);">
+              ✨ Chachis unidos por siempre, mi princesitaa ✨
+            </p>
+          </div>
+        `,
+      },
+
+  ] },
+   
   { day: 27, size: 'sm',   color: 'sky',      title: 'Día 27', content: [] },
   { day: 28, size: 'sm',   color: 'sage',     title: 'Día 28', content: [] },
   { day: 29, size: 'sm',   color: 'peach',    title: 'Día 29', content: [] },
