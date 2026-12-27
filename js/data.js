@@ -516,7 +516,16 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
 
   ] },
    
-  { day: 27, size: 'sm',   color: 'sky',      title: 'Día 27', content: [] },
+  { day: 27, size: 'sm',   color: 'sky',      title: 'A ver si me conoces jeje', subtitle:'Espero que mi princesita me conozca al 100%', content: [
+
+  {type:'quiz', questions:[
+    {question:'Quién es la personita que más feliz me hace en el universo entero, habido y por haber?', options:{A:'Mi Papá', B:'Mi princesita hermosa tiquitita pechocha'}, correct:'B'},
+    {question:'Cuál de todos los pokemones que hay es mi favorito?', options:{A:'Mi niñita linda, mi fiel compañera de la vida', B:'Psyduck, el mejor de todos los pokemones'}, correct:'A'},
+    {question:'Cuál es mi, 100% y sin ningín lugar a duda, pelicula favorita?', options:{A:'La que estamos viviendo mi amor, que tuvo un muy precioso, bellisimo, hermoso comienzo y la cual nunca tendrá final', B:'It'}, correct:'A'},
+  ], success:'Espero que, no tan solo con estas respuestas, sino que también con todo lo que trato de hacer para vos mi princesita hermosa, aunque a veces no sea lo más lindo siempre trato de que sea lo mejor posible para tí. Te vayas dando cuenta de que vos no sos algo en mi vida que vino para irse en algún punto, viniste para quedarte, para conquistarme y seguir a mi ladito todos los días. No sos ni una opción ni un camino, sos mi destino mi amor!'},
+
+  ], },
+
   { day: 28, size: 'sm',   color: 'sage',     title: 'Día 28', content: [] },
   { day: 29, size: 'sm',   color: 'peach',    title: 'Día 29', content: [] },
   { day: 30, size: 'sm',   color: 'mint',     title: 'Día 30', content: [] },
