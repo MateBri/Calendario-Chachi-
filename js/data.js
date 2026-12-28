@@ -526,7 +526,13 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
 
   ], },
 
-  { day: 28, size: 'sm',   color: 'sage',     title: 'Día 28', content: [] },
+  { day: 28, size: 'sm',   color: 'sage',     title: 'Antes del final del año...', subtitle:'Te amo tanto mi tiquitita pechocha', content: [
+  
+  {type:'spotify', url:'https://open.spotify.com/intl-es/track/0T6LafTkz8hb7oKHzzSFgg?si=b1c63d47b26c4a4b'},
+  {type:'text', text:'Ya se acerca un año nuevo y lo que me hace más feliz es que sé que lo voy a pasar con vos mi amorcito! Total ya me arrancaste el corazón preciosa. TE AMODORO MUCHITO MI AMOR! 😻'}
+
+  ] },
+   
   { day: 29, size: 'sm',   color: 'peach',    title: 'Día 29', content: [] },
   { day: 30, size: 'sm',   color: 'mint',     title: 'Día 30', content: [] },
 
