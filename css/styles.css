@@ -1063,6 +1063,28 @@ body.is-ready .slot {
   .voucher { padding: 1.5rem 1.6rem 1.3rem; }
 }
 
+/* Animación de envío de la cápsula del Día 29 */
+.cap-plane {
+  display: inline-block;
+  font-size: 2.6rem;
+  animation: cap-fly 2.2s ease-in-out infinite alternate;
+}
+.cap-bar {
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: cap-load 2.1s ease-in-out infinite;
+}
+@keyframes cap-fly {
+  from { transform: translate(-24px, 6px) rotate(-12deg) scale(.95); }
+  to   { transform: translate(24px, -10px) rotate(12deg) scale(1.12); }
+}
+@keyframes cap-load {
+  0%   { transform: translateX(-115%); }
+  100% { transform: translateX(265%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;
@@ -1073,3 +1095,4 @@ body.is-ready .slot {
   }
   .slot { opacity: 1; transform: none; }
 }
+
