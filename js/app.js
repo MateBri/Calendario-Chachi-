@@ -308,6 +308,35 @@
     else setTimeout(advance, 520);
   }
 
+  const CHACHI_FORMSPREE_URL = 'https://formspree.io/f/xaejvddw';
+
+  async function sendCapsuleToFormspree(payload) {
+    const res = await fetch(CHACHI_FORMSPREE_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `💌 Cápsula 2027 de ${CONFIG.nickname} (Día 29)`,
+        '📅 Día': '29 de diciembre · Cápsula 2027',
+        '💖 De': `${CONFIG.herName} (${CONFIG.nickname})`,
+        '🌟 Momento favorito del 2026': payload.moment,
+        '✨ Plan estrella para 2027': payload.wish,
+        '📝 Su mensaje para el 1 de enero': `“${payload.note}”`,
+      }),
+    });
+    if (!res.ok) throw new Error('Formspree error');
+  }
+
+  function renderCapsuleSealed(box, payload) {
+    $('#cap-form', box).hidden = true;
+    $('#cap-sealed', box).hidden = false;
+    const momEl = $('#cap-summary-moment', box);
+    if (momEl) momEl.textContent = `Momento fav 2026: ${payload.moment}`;
+    $('#cap-summary-wish', box).textContent = payload.wish;
+    $('#cap-summary-note', box).textContent = `“${payload.note}”`;
+  }
 
   /* ─────────────── 5. Abrir y cerrar con zoom ─────────────── */
   const modal = $('#modal');
@@ -321,7 +350,6 @@
   let busy = false;
   let lightbox = null;
 
-  
   cardBody.addEventListener('click', (e) => {
     const answer = e.target.closest('.quiz__answer');
     if (answer) {
@@ -329,7 +357,139 @@
       return;
     }
     const spinBtn = e.target.closest('[data-chachi-spin]');
-    if (spinBtn) handleChachiSpin();
+    if (spinBtn) {
+      handleChachiSpin();
+      return;
+    }
+
+    const momentChip = e.target.closest('[data-cap-moment]');
+    if (momentChip) {
+      const box = $('#chachi-capsule', cardBody);
+      if (!box) return;
+      box.querySelectorAll('[data-cap-moment]').forEach((b) => {
+        b.style.background = '#fff';
+        b.style.borderColor = 'var(--accent-soft)';
+      });
+      momentChip.style.background = 'var(--accent-soft)';
+      momentChip.style.borderColor = 'var(--accent)';
+      box.dataset.moment = momentChip.dataset.capMoment;
+      const custom = $('#cap-moment-custom', box);
+      if (custom) custom.value = '';
+      return;
+    }
+
+    const wishChip = e.target.closest('[data-cap-wish]');
+    if (wishChip) {
+      const box = $('#chachi-capsule', cardBody);
+      if (!box) return;
+      box.querySelectorAll('[data-cap-wish]').forEach((b) => {
+        b.style.background = '#fff';
+        b.style.borderColor = 'var(--accent-soft)';
+      });
+      wishChip.style.background = 'var(--accent-soft)';
+      wishChip.style.borderColor = 'var(--accent)';
+      box.dataset.wish = wishChip.dataset.capWish;
+      return;
+    }
+
+    if (e.target.closest('[data-chachi-seal]')) {
+      const box = $('#chachi-capsule', cardBody);
+      if (!box) return;
+      const customMoment = ($('#cap-moment-custom', box)?.value || '').trim();
+      const moment = customMoment || box.dataset.moment || '';
+      const wish = box.dataset.wish || '';
+      const note = ($('#cap-note', box)?.value || '').trim();
+
+      if (!moment && !wish && !note) {
+        const status = $('#cap-copied', box);
+        if (status) status.textContent = 'Elegí o escribí algo antes de sellar.';
+        return;
+      }
+
+      const payload = {
+        moment: moment || 'Sin elegir',
+        wish: wish || 'Sin elegir',
+        note: note || '',
+      };
+      renderCapsuleSealed(box, payload);
+      if (window.FX) FX.celebrate('newyear', box.getBoundingClientRect());
+      return;
+    }
+
+    if (e.target.closest('[data-chachi-reset]')) {
+      const box = $('#chachi-capsule', cardBody);
+      if (!box) return;
+      try { localStorage.removeItem('calendario-priscila:d29-capsula:v1'); } catch (err) {}
+      delete box.dataset.moment;
+      delete box.dataset.wish;
+      box.querySelectorAll('[data-cap-moment], [data-cap-wish]').forEach((b) => {
+        b.style.background = '#fff';
+        b.style.borderColor = 'var(--accent-soft)';
+      });
+      const mInput = $('#cap-moment-custom', box);
+      const nInput = $('#cap-note', box);
+      if (mInput) mInput.value = '';
+      if (nInput) nInput.value = '';
+      $('#cap-sealed', box).hidden = true;
+      $('#cap-form', box).hidden = false;
+      const status = $('#cap-copied', box);
+      if (status) status.textContent = '';
+      return;
+    }
+
+    if (e.target.closest('[data-chachi-copy]')) {
+      const box = $('#chachi-capsule', cardBody);
+      const wish = $('#cap-summary-wish', box)?.textContent || '';
+      const note = $('#cap-summary-note', box)?.textContent || '';
+      const msg = `Cápsula 2027 (Día 29): ${wish} — ${note}`;
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      const status = $('#cap-copied', box);
+      if (status) status.textContent = '¡Copiado! Pegámelo cuando quieras.';
+      return;
+    }
+
+    const mailBtn = e.target.closest('[data-chachi-mail]');
+    if (mailBtn) {
+      const box = $('#chachi-capsule', cardBody);
+      if (!box || mailBtn.dataset.sending === 'true') return;
+
+      const rawMoment = $('#cap-summary-moment', box)?.textContent || '';
+      const moment = rawMoment.replace(/^Momento fav 2026:\s*/i, '').trim() || 'Sin elegir';
+      const wish = $('#cap-summary-wish', box)?.textContent || 'Sin elegir';
+      const rawNote = $('#cap-summary-note', box)?.textContent || '';
+      const note = rawNote.replace(/^[“"]|[”"]$/g, '').trim();
+
+      const anim = $('#cap-sending-anim', box);
+      const actions = $('#cap-actions', box);
+      const ticket = $('#cap-ticket', box);
+      const status = $('#cap-copied', box);
+
+      mailBtn.dataset.sending = 'true';
+      if (ticket) ticket.style.opacity = '.45';
+      if (actions) actions.hidden = true;
+      if (anim) anim.hidden = false;
+      if (status) status.textContent = '';
+
+      const waitMin = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      Promise.all([
+        sendCapsuleToFormspree({ moment, wish, note }),
+        waitMin(REDUCED ? 0 : 2200),
+      ])
+        .then(() => {
+          if (status) status.textContent = '¡Listo! Tu cápsula ya le llegó a Matu 💖✨';
+          if (window.FX) FX.celebrate('love', box.getBoundingClientRect());
+        })
+        .catch(() => {
+          if (status) status.textContent = 'Ups, no se pudo enviar ahora; probá de nuevo en un ratito.';
+        })
+        .finally(() => {
+          mailBtn.dataset.sending = 'false';
+          if (anim) anim.hidden = true;
+          if (ticket) ticket.style.opacity = '1';
+          if (actions) actions.hidden = false;
+        });
+    }
   });
 
   const CHACHI_D20_REASONS = [
@@ -429,10 +589,28 @@
     });
 
   syncChachiRoulette();
-    scroller.scrollTop = 0;
-     
+  syncChachiCapsule();
     scroller.scrollTop = 0;
   }
+  function renderCapsuleSealed(box, payload) {
+  $('#cap-form', box).hidden = true;
+  const sealed = $('#cap-sealed', box);
+  sealed.hidden = false;
+  const momEl = $('#cap-summary-moment', box);
+  if (momEl) momEl.textContent = `Momento fav 2026: ${payload.moment || 'Cada ratito que pasamos juntos'}`;
+  $('#cap-summary-wish', box).textContent = payload.wish;
+  $('#cap-summary-note', box).textContent = `“${payload.note}”`;
+}
+
+  function syncChachiCapsule() {
+  const box = $('#chachi-capsule', cardBody);
+  if (!box) return;
+  try { localStorage.removeItem('calendario-priscila:d29-capsula:v1'); } catch (e) {}
+  delete box.dataset.moment;
+  delete box.dataset.wish;
+  $('#cap-sealed', box).hidden = true;
+  $('#cap-form', box).hidden = false;
+}
 
   function openGift(giftEl) {
     if (busy || current) return;
