@@ -533,7 +533,64 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
 
   ] },
    
-  { day: 29, size: 'sm',   color: 'peach',    title: 'Día 29', content: [] },
+  {
+    day: 29, size: 'sm', color: 'peach', font: 'parisina',
+    badge: 'Cápsula 2027',
+    title: 'Nuestra cápsula antes del brindis',
+    subtitle: 'Me gustaría que me contarás que te gustó de nuestro primer año completo juntitos y como empezar el añito que viene mi princesita hermosa',
+    content: [
+      {
+        type: 'html',
+        html: `
+          <div id="chachi-capsule" style="text-align:center;padding:1.25rem 1.1rem;background:rgba(255,253,248,.95);border-radius:20px;border:1.5px dashed var(--accent-soft);box-shadow:0 14px 30px -18px rgba(70,105,82,.42);">
+            <div id="cap-form">
+              <p style="margin:0 0 .5rem;font:700 .8rem var(--f-ui);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;">1. Nuestro momento favorito del 2026</p>
+              <input id="cap-moment-custom" type="text" maxlength="90" placeholder="O escribí otro momento que te haya quedado guardado..." style="width:100%;padding:.58rem .8rem;border-radius:12px;border:1px solid var(--accent-soft);background:#fff;font:500 .9rem var(--f-ui);color:var(--ink);margin-bottom:1rem;">
+
+              <p style="margin:0 0 .5rem;font:700 .8rem var(--f-ui);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;">2. Plan estrella para el 2027</p>
+              <div style="display:flex;flex-wrap:wrap;gap:.42rem;justify-content:center;margin-bottom:.95rem;">
+                <button type="button" class="cap-chip" data-cap-wish="Más placitas, charlas largas y mates" style="padding:.4rem .78rem;border-radius:999px;border:1px solid var(--accent-soft);background:#fff;color:var(--ink);font:600 .82rem var(--f-ui);cursor:pointer;">🌿 Placitas y mates</button>
+                <button type="button" class="cap-chip" data-cap-wish="Maratón de pelis, risas y mimos" style="padding:.4rem .78rem;border-radius:999px;border:1px solid var(--accent-soft);background:#fff;color:var(--ink);font:600 .82rem var(--f-ui);cursor:pointer;">🎬 Pelis y mimos</button>
+                <button type="button" class="cap-chip" data-cap-wish="Aventuras nuevas y fotos para el álbum" style="padding:.4rem .78rem;border-radius:999px;border:1px solid var(--accent-soft);background:#fff;color:var(--ink);font:600 .82rem var(--f-ui);cursor:pointer;">📸 Salidas y fotos</button>
+              </div>
+
+              <label for="cap-note" style="display:block;margin-bottom:.38rem;font:700 .8rem var(--f-ui);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;">3. Un mensajito para el 1 de enero</label>
+              <input id="cap-note" type="text" maxlength="120" placeholder="Ej: Que nunca nos falte este amor..." style="width:100%;padding:.62rem .85rem;border-radius:12px;border:1px solid var(--accent-soft);background:#fff;font:500 .93rem var(--f-ui);color:var(--ink);margin-bottom:.95rem;">
+
+              <button type="button" data-chachi-seal style="padding:.72rem 1.5rem;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 .95rem var(--f-ui);cursor:pointer;box-shadow:0 10px 20px -12px rgba(60,100,80,.6);">
+                Sellar cápsula 2027 ✨
+              </button>
+            </div>
+
+            <div id="cap-sealed" hidden style="padding:.4rem .2rem;">
+              <div id="cap-ticket" style="padding:1rem .9rem;background:#fff;border-radius:16px;border:1.5px solid var(--accent-soft);box-shadow:0 12px 24px -16px rgba(70,105,82,.35);margin-bottom:.9rem;transition:transform .35s var(--ease),opacity .35s ease;">
+                <span style="display:inline-block;padding:.2rem .75rem;border-radius:999px;background:var(--accent-soft);color:var(--accent-d);font:700 .74rem var(--f-ui);letter-spacing:.06em;text-transform:uppercase;">Sellada · 29/12/2026</span>
+                <p id="cap-summary-moment" style="margin:.65rem 0 .25rem;font:700 .88rem var(--f-ui);color:var(--ink-soft);"></p>
+                <p id="cap-summary-wish" style="margin:.15rem 0 .35rem;font-family:var(--f-title);font-size:calc(var(--t-title)*.54);line-height:1.15;color:var(--accent-d);"></p>
+                <p id="cap-summary-note" style="margin:0;font-family:var(--f-text);font-size:var(--t-text);color:var(--ink);"></p>
+              </div>
+
+              <div id="cap-sending-anim" hidden style="padding:.75rem 0 .5rem;">
+                <div class="cap-plane" aria-hidden="true">💌</div>
+                <p style="margin:.35rem 0 .5rem;font:700 .9rem var(--f-ui);color:var(--accent-d);">Enviando tu cápsula al corazón de Matu...</p>
+                <div style="width:80%;height:6px;margin:0 auto;background:var(--accent-soft);border-radius:99px;overflow:hidden;">
+                  <div class="cap-bar"></div>
+                </div>
+              </div>
+
+              <div id="cap-actions" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;">
+                <button type="button" data-chachi-mail style="padding:.58rem 1.2rem;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 .88rem var(--f-ui);cursor:pointer;box-shadow:0 10px 20px -12px rgba(60,100,80,.6);">Mandarle a Matute 💌😛</button>
+                <button type="button" data-chachi-reset style="padding:.58rem 1rem;border-radius:999px;border:1px solid var(--accent-soft);background:#fff;color:var(--ink-soft);font:700 .84rem var(--f-ui);cursor:pointer;">Cambiar</button>
+              </div>
+              <p id="cap-copied" style="min-height:1.3em;margin:.6rem 0 0;font:700 .86rem var(--f-ui);color:var(--accent-d);"></p>
+            </div>
+          </div>
+        `,
+      },
+      { type: 'deco', kind: 'dachshund' },
+    ],
+  },
+   
   { day: 30, size: 'sm',   color: 'mint',     title: 'Día 30', content: [] },
 
 
