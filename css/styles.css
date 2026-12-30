@@ -1004,6 +1004,110 @@ body.is-ready .slot {
 .lightbox.is-on img { transform: none; }
 
 
+.d30-vinyl {
+  padding: 1.2rem;
+  border-radius: 22px;
+  background: rgba(255, 253, 248, .96);
+  border: 1.5px dashed var(--accent-soft);
+}
+.d30-vinyl__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: .8rem 0 1.1rem;
+}
+.d30-disc {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, #1c1922 0 3px, #2b2635 3px 6px);
+  box-shadow: 0 16px 32px -18px rgba(0, 0, 0, .55);
+  display: grid;
+  place-items: center;
+  animation: d30-spin 7s linear infinite;
+  animation-play-state: paused;
+}
+.d30-vinyl.is-playing .d30-disc {
+  animation-play-state: running;
+}
+.d30-disc__label {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 700 .8rem var(--f-ui);
+}
+.d30-tonearm {
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 52px);
+  width: 82px;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b8b2c4, #7c758a);
+  transform-origin: 92% 50%;
+  transform: rotate(18deg);
+  transition: transform .5s cubic-bezier(.22,.8,.24,1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+  z-index: 2;
+}
+.d30-tonearm::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d8d2e2;
+  border: 3px solid #494257;
+  transform: translateY(-50%);
+}
+.d30-vinyl.is-playing .d30-tonearm {
+  transform: rotate(-36deg);
+}
+.d30-tracks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .45rem;
+  margin-bottom: .9rem;
+}
+.d30-track {
+  padding: .55rem .4rem;
+  border-radius: 14px;
+  border: 1px solid var(--accent-soft);
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  font-family: var(--f-ui);
+}
+.d30-track.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.d30-panel iframe,
+.d30-panel audio {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+}
+.d30-excerpt {
+  margin: .75rem 0 0;
+  padding: .7rem .9rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, .8);
+  font-family: var(--f-text);
+}
+@keyframes d30-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* ─────────────── 10. Animaciones ─────────────── */
 @keyframes slot-in { to { opacity: 1; transform: none; } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6%); } }
@@ -1062,7 +1166,6 @@ body.is-ready .slot {
   .blk--letter { padding: 1.7rem 1.2rem 1.2rem; }
   .voucher { padding: 1.5rem 1.6rem 1.3rem; }
 }
-
 /* Animación de envío de la cápsula del Día 29 */
 .cap-plane {
   display: inline-block;
@@ -1095,4 +1198,3 @@ body.is-ready .slot {
   }
   .slot { opacity: 1; transform: none; }
 }
-
