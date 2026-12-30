@@ -591,7 +591,7 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
     ],
   },
    
-  day: 30, size: 'sm', color: 'gold', font: 'parisina',
+   {day: 30, size: 'sm', color: 'gold', font: 'parisina',
     title: 'Nuestro vinilo para cerrar el año',
     content: [
       {type:'letter', text:`Holis mi princesita, SE ESTÁ TERMINANDO EL AÑO! 
