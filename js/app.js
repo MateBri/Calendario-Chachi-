@@ -490,6 +490,38 @@
           if (actions) actions.hidden = false;
         });
     }
+    
+    const trackBtn = e.target.closest('.d30-track');
+    if (trackBtn) {
+      const box = $('#chachi-vinyl', cardBody);
+      if (!box) return;
+      box.querySelectorAll('.d30-track').forEach((b) => b.classList.toggle('is-active', b === trackBtn));
+
+      $('#d30-track-note', box).textContent = trackBtn.dataset.note || '';
+      $('#d30-excerpt', box).innerHTML = (trackBtn.dataset.excerpt || '').replaceAll('|', '<br>');
+
+      const iframe = $('#d30-spotify', box);
+      const audio = $('#d30-audio', box);
+
+      if (trackBtn.dataset.audio) {
+        iframe.hidden = true;
+        iframe.src = '';
+        audio.hidden = false;
+        audio.src = trackBtn.dataset.audio;
+        audio.play().catch(() => {});
+        box.classList.add('is-playing');
+        audio.onpause = () => box.classList.remove('is-playing');
+        audio.onplay = () => box.classList.add('is-playing');
+      } else {
+        audio.pause();
+        audio.hidden = true;
+        iframe.hidden = false;
+        iframe.src = `${trackBtn.dataset.spotify}?utm_source=generator`;
+        box.classList.add('is-playing');
+      }
+      return;
+    }
+    
   });
 
   const CHACHI_D20_REASONS = [
@@ -502,6 +534,7 @@
   ];
   let chachiSeen = [];
   let chachiLastIdx = null;
+
 
   function syncChachiRoulette(lastIdx) {
     const box = $('#chachi-roulette', cardBody);
