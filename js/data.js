@@ -591,7 +591,69 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
     ],
   },
    
-  { day: 30, size: 'sm',   color: 'mint',     title: 'Día 30', content: [] },
+  day: 30, size: 'sm', color: 'gold', font: 'parisina',
+    title: 'Nuestro vinilo para cerrar el año',
+    content: [
+      {type:'letter', text:`Holis mi princesita, SE ESTÁ TERMINANDO EL AÑO! 
+        Y nada, yo quise tratar de hacerte algo diferente este año para que lo termines viendo estos mini mensajitos que te voy dejando jeje, espero te hayan gustado, algunos más que otros imagino AJAJAJA pero que al fin y al cabo te hayan sacado una sonrisita, ese siempre es mi cometido. 
+        Ya van a haber otros tipos de regalitos los años siguientes jeje, solo espera y disfrutemos de la eternidad que nos queda juntitos.`},
+      {
+        type: 'html',
+        html: `
+          <div id="chachi-vinyl" class="d30-vinyl">
+            <div class="d30-vinyl__stage">
+              <div class="d30-disc" id="d30-disc" aria-hidden="true">
+                <div class="d30-disc__label">
+  <img src="images/vinilo-centro.png" alt="Foto de nosotros en el vinilo"/></div>
+              </div>
+              <div class="d30-tonearm" id="d30-tonearm" aria-hidden="true"></div>
+            </div>
+
+            <div class="d30-tracks" role="tablist" aria-label="Tracks del vinilo">
+              <button type="button" class="d30-track is-active" data-track="0"
+                data-spotify="https://open.spotify.com/embed/track/2Yr4uOmBLMepYXQbhOVNTO?si=4ce8dbf519a24d62"
+                data-note="La escuché los primeros días que nos conocíamos y desde entonces habla de vos para siempre. Me hace sentir completamente loco y rendido a tus pies (porque lo estoy jeje)"
+                data-excerpt="Creo que sufro parálisis estando dormido | Porque estar con vos es un sueño | Ya no me importa extrañar tu calor por las noches | Porque el amor es más fuerte">
+                <b>01</b><span>A VOS</span>
+              </button>
+
+              <button type="button" class="d30-track" data-track="1" 
+                data-spotify="https://open.spotify.com/embed/track/64jPaowHilisdi3N2Wco5V?si=68007f00f71740f7"
+                data-note="Me siento super representado con este tema, sigo poniendome malito cuando estamos lejitos por mucho tiempo, no soporto un solo segundito sin vos mi princesita. Te extraño muchito."
+                data-excerpt="Kilómetros en mi cabeza se convierten en ganas de tenerte | No me importa tener que sufrir a veces para poder verte | Sentirte dentro mío te necesito, el calor sin ti se vuelve frío ">
+                <b>02</b><span>Distancia</span>
+              </button>
+
+              <button type="button" class="d30-track" data-track="2"
+                data-spotify="https://open.spotify.com/embed/track/3pMo77B4r1NwwIK78lO4xf?si=c56858944f724de9"
+                data-note="NUNCA voy a dejar de cantar este estribillo sin pensar en nosotros jejeje, simplemente somos mi amorcito..."
+                data-excerpt="Yo no quiero dejarte ir por ahí | Sin que, en algún instante pienses en mí | Y no es por egoísmo, es justa razón | Yo no tengo un instante hueco de vos">
+                <b>03</b><span>Me Gusta</span>
+              </button>
+
+              <button type="button" class="d30-track" data-track="3"
+                data-audio="images/cierre-2026.m4a"
+                data-note="Sos lo mejor que me pudo haber pasado en la vida mi amorcito, sos todos mi deseos de cumple hechos realidad, amo pasar tiempito juntitos y amo haber pasado todo el año abrazaditos jeje por así decirlo. Te amodorito mi Chachichita pechocha! 😛💖"
+                data-excerpt="Te amo tanto mi tiquitita, prometo tratar de hacerte infinitamente más feliz este 2027, aunque sea un poquito parecido a lo feliz que me hiciste vos este 2026, perdón por ser tan tontito y prometo que ni bien tenga platita te voy a hacer regalitos mejores para los fines de año jeje">
+                <b>04</b><span>Sorpresita...</span>
+              </button>
+            </div>
+
+            <div class="d30-panel">
+              <p id="d30-track-note" class="d30-track-note">La escuché los primeros días que nos conocíamos y desde entonces habla de vos para siempre. Me hace sentir completamente loco y rendido a tus pies (porque lo estoy jeje)</p>
+              <div id="d30-media">
+                <iframe id="d30-spotify" title="Spotify" height="152" loading="lazy"
+                  src="https://open.spotify.com/embed/track/2Yr4uOmBLMepYXQbhOVNTO?si=4ce8dbf519a24d62"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                <audio id="d30-audio" controls preload="metadata" hidden></audio>
+              </div>
+              <blockquote id="d30-excerpt" class="d30-excerpt">Creo que sufro parálisis estando dormido <br> Porque estar con vos es un sueño <br> Ya no me importa extrañar tu calor por las noches <br> Porque el amor es más fuerte</blockquote>
+            </div>
+          </div>
+        `,
+      },
+    ],
+  },
 
 
   /* ── DÍA 31 · Año nuevo (tema dorado con fuegos artificiales) ───────── */
