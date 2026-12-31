@@ -522,6 +522,14 @@
       return;
     }
     
+    const kissArt = e.target.closest('.art-dachshund-kiss');
+  if (kissArt) {
+    kissArt.classList.remove('is-kissing');
+    void kissArt.offsetWidth;
+    kissArt.classList.add('is-kissing');
+    clearTimeout(kissArt._kissTimer);
+    kissArt._kissTimer = setTimeout(() => kissArt.classList.remove('is-kissing'), 1350);
+  }
   });
 
   const CHACHI_D20_REASONS = [
