@@ -659,20 +659,26 @@ Te amodorito a pasito de tortuguita de mi corazón hasta más allá del infinito
   /* ── DÍA 31 · Año nuevo (tema dorado con fuegos artificiales) ───────── */
 
   {
-    day: 31, size: 'wide', color: 'champagne', theme: 'newyear', font: 'antigua',
-    badge: 'Año nuevo',
-    title: 'Último día del año',
-    subtitle: 'Brindemos por lo que viene',
+    day: 31, size: 'wide', color: 'champagne', theme: 'newyear', font: 'parisina',
+    badge: 'Feliz año nuevo!',
+    title: 'Llegó el último día del año',
+    subtitle: 'Un brindis por todo lo que vivimos y lo que nos queda por vivir mi amorcito!',
     content: [
       { type: 'letter', signature: 'Con todo mi amor', text:
-`Chachi:
+`Mi Princesita:
 
-Terminamos el año juntos y eso ya lo hace un buen año. Gracias por lo que construimos, por lo que aprendimos y por lo que todavía nos queda por hacer.
+Ya llegamos al final del año 2026, el primer añito que vivimos de principio a fin, y para serte sincero no habría pedido que nada pasase diferente a como pasó, porque gracias a todo lo bueno que tuvimos y a todo lo "mal" que nos sentimos pudimos construir este amor, mucho más fuerte y más lindo de lo que fue en 2025. OJO! No estoy diciendo que nuestro 2025 haya sido malo pero solo quiero decirte que estoy extremandamente contento de nuestro añito.
+El primero de todos los que nos quedan, en los que nos vamos a ver crecer y a ayudar a mejorar entre los 2, agarraditos de las manitos como siempre decimos jeje, no hay cosa que me ponga más feliz ahora mismo que saber que voy a empezar mi 2027 junto a la mejor parte de mi 2026. Amé muchitas cositas de este añito pero si tuviera que elegir mi favorita, creo que diría el haber podido ir a tu muestrita jejeje y ya estar más consagrados como parejita 😛.
+No te puedo explicar lo majestousa y hermosa que sos todos los días pero mucho más arriba de la tela, mi acrobata favorita 😘.
+Enserio no te haces una idea de lo hermoso que fue pasar todos estos días contigo mamorchis, simplemente no puedo ni voy a poder explicarte nunca lo lindo que es tenerte a mi lado, trato de demostrartelo con estas cositas que te hago y espero te gusten aunque sea un poquito. Sos la nenita más preciosa, la que más me hace reir y para la única que siempre voy a tener ojos y tiempo. Te amo con todo mi corazón y mi alma mi Pichi, tanto como los numeritos racionales entre el 1 y el 2 jejeje.
 
-Para el año que viene te pido poco: que sigamos eligiéndonos todos los días.
+Gracias por haber formado parte del que por ahora fue, sin dudas, el mejor año de mi vida, solo porque estás vos en su completitud. Me gustaría que el añito que viene sigamos conociendonos y amandonos todos los días tal y como prometimos jeje, de hoy para siempre mi tiquitita...
 
-¡Feliz año nuevo!` },
-      { type: 'youtube', url: 'PEGÁ ACÁ EL LINK DE YOUTUBE' },
+Y colorín colorado, este calendario se ha terminado, pero lo que nunca va a haber finalizado es el amor que te tiene este nerdcito enamorado! 🦦🥰
+Feliz añito nuevo mi Chachichita pechochaa!!! 
+TE AMODORO MUCHITIMOO 🤭`, signature: 'Con lágrimitas de felicidad, Tute'},
+{ type: 'deco', kind: 'dachshundKiss'},
+{type:'text', text:'SOMOS NOSOTROS MAMOCITOO JEJE'}
     ],
   },
 ];
