@@ -1107,6 +1107,94 @@ body.is-ready .slot {
   to { transform: rotate(360deg); }
 }
 
+.art-dachshund-kiss {
+  width: min(100%, 420px);
+  height: auto;
+  display: block;
+  margin: .5rem auto 0;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.art-dachshund-kiss .dx-dog,
+.art-dachshund-kiss .dx-head-left,
+.art-dachshund-kiss .dx-head-right,
+.art-dachshund-kiss .dx-tail,
+.art-dachshund-kiss .dx-blink,
+.art-dachshund-kiss .dx-heart,
+.art-dachshund-kiss .dx-kiss-halo {
+  transform-box: fill-box;
+  transition: transform .42s cubic-bezier(.22, .9, .32, 1.15), opacity .35s ease;
+}
+
+/* Hover o estado activo por clic */
+.art-dachshund-kiss:hover .dx-dog--left,
+.art-dachshund-kiss.is-kissing .dx-dog--left {
+  transform: translateX(10px);
+}
+.art-dachshund-kiss:hover .dx-dog--right,
+.art-dachshund-kiss.is-kissing .dx-dog--right {
+  transform: translateX(-10px);
+}
+.art-dachshund-kiss.is-kissing .dx-head-left {
+  transform: translate(6px, 2px) rotate(6deg);
+}
+.art-dachshund-kiss.is-kissing .dx-head-right {
+  transform: translate(-6px, 2px) rotate(-6deg);
+}
+
+/* Colas felices */
+.art-dachshund-kiss .dx-dog--left .dx-tail {
+  transform-origin: bottom right;
+  animation: dx-wag-l 1.5s ease-in-out infinite;
+}
+.art-dachshund-kiss .dx-dog--right .dx-tail {
+  transform-origin: bottom left;
+  animation: dx-wag-r 1.5s ease-in-out infinite;
+}
+
+/* Parpadeo */
+.art-dachshund-kiss .dx-blink {
+  transform-origin: center;
+  animation: dx-eye-blink 4.2s infinite;
+}
+.art-dachshund-kiss.is-kissing .dx-blink {
+  transform: scaleY(0.12);
+  animation: none;
+}
+
+/* Corazones al tocar */
+.art-dachshund-kiss .dx-heart {
+  opacity: 0;
+  transform: translateY(8px) scale(.6);
+}
+.art-dachshund-kiss.is-kissing .dx-kiss-halo {
+  opacity: 1;
+}
+.art-dachshund-kiss.is-kissing .dx-heart {
+  animation: dx-heart-pop 1.1s ease-out forwards;
+}
+.art-dachshund-kiss.is-kissing .h2 { animation-delay: .12s; }
+.art-dachshund-kiss.is-kissing .h3 { animation-delay: .22s; }
+
+@keyframes dx-wag-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+@keyframes dx-wag-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes dx-eye-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes dx-heart-pop {
+  0% { opacity: 0; transform: translateY(8px) scale(.5); }
+  35% { opacity: 1; transform: translateY(-6px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-24px) scale(.9); }
+}
+
 /* ─────────────── 10. Animaciones ─────────────── */
 @keyframes slot-in { to { opacity: 1; transform: none; } }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6%); } }
@@ -1197,3 +1285,4 @@ body.is-ready .slot {
   }
   .slot { opacity: 1; transform: none; }
 }
+
